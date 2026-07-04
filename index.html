@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Wall | Share Feedback. Build Better.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+/* ==========================================================================
+   DESIGN ARCHITECTURE TOKENS & CSS VARIABLES
+   ========================================================================== */
+:root {
+    --bg-main: #fff8f1;
+    --dark-charcoal: #1f2933;
+    --primary-orange: #e76f51;
+    --accent-orange: #c8553d;
+    --light-peach: #fde2d5;
+    --card-bg: #ffffff;
+    --text-main: #263238;
+    --text-muted: #6b7280;
+    --border: #f1d5c7;
+    --orange-glow: rgba(231, 111, 81, 0.15);
+    
+    --font-main: 'Poppins', sans-serif;
+    --transition-base: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-sm: 0 4px 12px rgba(31, 41, 51, 0.03);
+    --shadow-md: 0 12px 32px rgba(198, 85, 61, 0.08);
+    --border-radius: 12px;
+    --max-width: 1200px;
+}
+
+/* ==========================================================================
+   GLOBAL RESET & STRUCTURE RESETS
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================================================
+   COMMON UI LAYOUT COMPONENTS & UTILITIES
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-main);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 10px 24px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-base);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-orange);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-orange);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(231, 111, 81, 0.35);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-block {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.btn-large {
+    padding: 14px 38px;
+    font-size: 1rem;
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--light-peach);
+    color: var(--accent-orange);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.03); opacity: 0.9; }
+}
+
+.text-gradient {
+    background: linear-gradient(45deg, var(--primary-orange), #ff9f1c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.section-header h2 {
+    font-size: 2.1rem;
+    color: var(--dark-charcoal);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   STICKY STYLISH HEADER NAVBAR
+   ========================================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    height: 74px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--dark-charcoal);
+    text-decoration: none;
+}
+
+.logo-icon i {
+    transition: transform 0.4s ease;
+}
+
+.logo:hover .logo-icon i {
+    transform: rotate(-15deg) scale(1.1);
+}
+
+.logo-icon {
+    background-color: var(--primary-orange);
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-main);
+    transition: var(--transition-base);
+    position: relative;
+    padding: 6px 0;
+    text-decoration: none;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-orange);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-orange);
+    transition: var(--transition-base);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--dark-charcoal);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   TWO-COLUMN HERO AREA STYLING WITH ENTRY ANIMATIONS
+   ========================================================================== */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: center;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.hero-content {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--dark-charcoal);
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    max-width: 500px;
+}
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1s ease operational forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.visual-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--orange-glow) 0%, rgba(255,255,255,0) 70%);
+    z-index: 1;
+    filter: blur(20px);
+}
+
+/* CSS-Only Visual Mockup Floating Stack Construction */
+.mockup-wall {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 340px;
+    z-index: 2;
+    animation: floatEffect 6s ease-in-out infinite;
+}
+
+@keyframes floatEffect {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.mockup-quote-icon {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    font-size: 4rem;
+    color: rgba(231, 111, 81, 0.08);
+    z-index: 1;
+}
+
+.mockup-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    box-shadow: var(--shadow-md);
+    position: absolute;
+    width: 280px;
+    transition: var(--transition-base);
+}
+
+.mockup-card:hover {
+    transform: scale(1.05) translateY(-5px);
+    z-index: 10 !important;
+}
+
+.m-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.m-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.m-avatar.red { background-color: #e76f51; }
+.m-avatar.orange { background-color: #f4a261; }
+.m-avatar.charcoal { background-color: #2a9d8f; }
+
+.m-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark-charcoal);
+}
+
+.m-date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.m-text {
+    font-size: 0.8rem;
+    color: var(--text-main);
+}
+
+/* Layer positioning configurations for visual absolute overlap layout */
+.card-1 { top: 10px; left: 0; z-index: 3; }
+.card-2 { top: 90px; right: 0; z-index: 4; }
+.card-3 { bottom: 10px; left: 20px; z-index: 2; }
+
+/* ==========================================================================
+   METRICS DISPLAY STATS SECTION
+   ========================================================================== */
+.stats-section {
+    background-color: var(--dark-charcoal);
+    color: #ffffff;
+    padding: 50px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    text-align: center;
+}
+
+.stat-card .stat-icon {
+    font-size: 2rem;
+    color: var(--light-peach);
+    margin-bottom: 10px;
+    transition: transform 0.4s ease;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.stat-card h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.stat-card p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+   FEEDBACK INPUT CONTAINER & ELEMENT GROUPS
+   ========================================================================== */
+.form-section {
+    padding: 70px 24px 50px;
+}
+
+.form-wrapper {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    padding: 36px;
+    box-shadow: var(--shadow-md);
+    max-width: 680px;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--dark-charcoal);
+}
+
+.form-group input,
+.form-group textarea {
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: #fffbf9;
+    outline: none;
+    transition: var(--transition-base);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-orange);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px var(--orange-glow);
+}
+
+/* Operational Feedback Notifications */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    animation: slideInDown 0.4s ease-out forwards;
+}
+
+@keyframes slideInDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.alert.success {
+    background-color: #e6f6ec;
+    color: #1e7e34;
+    border: 1px solid #d4f0dd;
+}
+
+.alert.error {
+    background-color: #fdf2f2;
+    color: #dc3545;
+    border: 1px solid #fde2e4;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Loading Indicator Spinners */
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: rotationLoop 0.7s linear infinite;
+    display: inline-block;
+}
+
+.spinner.dark {
+    border: 2.5px solid rgba(231, 111, 81, 0.1);
+    border-top-color: var(--primary-orange);
+    width: 40px;
+    height: 40px;
+}
+
+@keyframes rotationLoop {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   FEEDBACK DYNAMIC CARD DISPLAY GRID WALL
+   ========================================================================== */
+.wall-section {
+    padding: 50px 24px 90px;
+}
+
+.wall-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+}
+
+.loading-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 0;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Dynamically Generated Feedback Cards with Smooth Bounce-In Entrance */
+.feedback-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition-base);
+    animation: cardEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardEntrance {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.feedback-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-orange);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-orange), var(--accent-orange));
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    transition: transform 0.4s ease;
+}
+
+.feedback-card:hover .user-avatar {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--dark-charcoal);
+}
+
+.card-msg {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    flex-grow: 1;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.card-footer {
+    border-top: 1px solid #fdf5f2;
+    padding-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.card-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   FOOTER PLATFORM CONTAINER
+   ========================================================================== */
+.footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border);
+    padding: 50px 0 24px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.footer-brand .tagline {
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-size: 0.95rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-links a {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: var(--transition-base);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--primary-orange);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   DYNAMIC RESPONSIVE BREAKPOINT QUERY MEDIA STYLES
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+        padding-top: 40px;
+    }
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-visual {
+        order: -1;
+    }
+    .mockup-wall {
+        height: 310px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-toggle {
+        display: block;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: 74px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 74px);
+        background-color: var(--card-bg);
+        flex-direction: column;
+        padding: 40px 24px;
+        gap: 24px;
+        transition: var(--transition-base);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.03);
+    }
+    
+    .nav-menu.open {
+        left: 0;
+    }
+    
+    .nav-btn {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 2.4rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .form-wrapper {
+        padding: 24px 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-comment-dots"></i></div>
+                <span>Feedback Wall</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#wall-section" class="nav-link">Feedback</a>
+                <a href="#stats-section" class="nav-link">About</a>
+                <a href="#form-section" class="btn btn-primary nav-btn">Share Feedback</a>
+            </nav>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section container">
+            <div class="hero-content">
+                <span class="badge">Your Voice Matters</span>
+                <h1>Share Feedback.<br><span class="text-gradient">Build Better.</span></h1>
+                <p>A simple space where your ideas and thoughts help create better experiences.</p>
+                <a href="#form-section" class="btn btn-primary btn-large">Share Your Thoughts</a>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-glow"></div>
+                <div class="mockup-wall">
+                    <div class="mockup-quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                    
+                    <div class="mockup-card card-1">
+                        <div class="m-user">
+                            <div class="m-avatar red">JD</div>
+                            <div class="m-info">
+                                <div class="m-name">Jane Doe</div>
+                                <div class="m-date">Just now</div>
+                            </div>
+                        </div>
+                        <p class="m-text">This platform is exceptionally fast and minimal! Love it.</p>
+                    </div>
+
+                    <div class="mockup-card card-2">
+                        <div class="m-user">
+                            <div class="m-avatar orange">AM</div>
+                            <div class="m-info">
+                                <div class="m-name">Alex Morgan</div>
+                                <div class="m-date">1 hour ago</div>
+                            </div>
+                        </div>
+                        <p class="m-text">Clean typography, warm layout colors, and absolutely no clutter.</p>
+                    </div>
+
+                    <div class="mockup-card card-3">
+                        <div class="m-user">
+                            <div class="m-avatar charcoal">RK</div>
+                            <div class="m-info">
+                                <div class="m-name">Ryan K.</div>
+                                <div class="m-date">Yesterday</div>
+                            </div>
+                        </div>
+                        <p class="m-text">Great initiative to collect thoughts easily.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section" id="stats-section">
+            <div class="container stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h3 id="statTotal">0</h3>
+                    <p>Total Feedback Received</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3 id="statLatest">—</h3>
+                    <p>Latest Feedback Date</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section container" id="form-section">
+            <div class="section-header">
+                <h2>Submit Your Feedback</h2>
+                <p>Your name and thoughts are all it takes to contribute to an ongoing improvement pipeline.</p>
+            </div>
+            <div class="form-wrapper">
+                <form id="feedbackForm" novalidate>
+                    <div class="form-group">
+                        <label for="userName">Name</label>
+                        <input type="text" id="userName" required placeholder="e.g. Sarah Jenkins">
+                    </div>
+                    <div class="form-group">
+                        <label for="userMessage">Message</label>
+                        <textarea id="userMessage" rows="5" required placeholder="Type your ideas, suggestions, or comments here..."></textarea>
+                    </div>
+                    
+                    <div id="formAlert" class="alert hidden"></div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                        <span class="btn-text">Submit Feedback</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="wall-section container" id="wall-section">
+            <div class="section-header">
+                <h2>What People Are Saying</h2>
+                <p>Explore chronological insights posted transparently by users globally.</p>
+            </div>
+
+            <div class="wall-grid" id="wallGrid">
+                <div class="loading-state">
+                    <span class="spinner dark"></span>
+                    <p>Fetching wall posts...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-comment-dots"></i></div>
+                    <span>Feedback Wall</span>
+                </a>
+                <p class="tagline">Every opinion helps us grow.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Feedback Wall. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        /* SUPABASE CONNECTION CREATION CONFIGURATION MAPPINGS */
+const SUPABASE_URL = "https://uesrvgzsouamqnuuduqv.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVlc3J2Z3pzb3VhbXFudXVkdXF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMzMxOTIsImV4cCI6MjA5ODcwOTE5Mn0.OpyrIGOvINO24amtkKFp8up23GRO0qHTAgcWod7czx4";
+
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/* APPLICATION RUNTIME IN-MEMORY CENTRAL DATA STATE */
+let feedbackDataset = [];
+
+//  DOM CACHED ELEMENT TREE NODES MAPPING MGR 
+ 
+const nodes = {
+    mobileToggle: document.getElementById('mobileToggle'),
+    navMenu: document.getElementById('navMenu'),
+    feedbackForm: document.getElementById('feedbackForm'),
+    formAlert: document.getElementById('formAlert'),
+    submitBtn: document.getElementById('submitBtn'),
+    wallGrid: document.getElementById('wallGrid'),
+    statTotal: document.getElementById('statTotal'),
+    statLatest: document.getElementById('statLatest'),
+    navLinks: document.querySelectorAll('.nav-link')
+};
+
+/* ORCHESTRATION EVENT APPLICATION SYSTEM INITIALIZER
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    initializeMobileNavigationMenu();
+    registerFormSubmissionPipeline();
+    
+    // Ingest primary live datasets
+    loadFeedbackRows();
+    
+    // Wire up continuous update visibility channel
+    connectLiveDatabaseStream();
+});
+
+/* INTERACTION UI LAYOUT UX SYSTEMS
+ */
+function initializeMobileNavigationMenu() {
+    nodes.mobileToggle.addEventListener('click', () => {
+        nodes.navMenu.classList.toggle('open');
+        const iconElement = nodes.mobileToggle.querySelector('i');
+        iconElement.classList.toggle('fa-bars');
+        iconElement.classList.toggle('fa-xmark');
+    });
+
+    nodes.navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            nodes.navMenu.classList.remove('open');
+            const iconElement = nodes.mobileToggle.querySelector('i');
+            iconElement.classList.add('fa-bars');
+            iconElement.classList.remove('fa-xmark');
+            
+            nodes.navLinks.forEach(item => item.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+}
+
+/* SUPABASE REMOTE SERVICE DATA WRAPPER SUBSYSTEMS
+ */
+async function loadFeedbackRows() {
+    try {
+        const { data, error } = await supabaseClient
+            .from('feedbacks')
+            .select('id, name, message, created_at')
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        feedbackDataset = data || [];
+        renderFeedbackCanvasGrid();
+        updatePlatformStatisticalMetrics();
+    } catch (err) {
+        console.error("Storage connection error fetching live comments:", err.message);
+        nodes.wallGrid.innerHTML = `
+            <div class="loading-state">
+                <p style="color: #dc3545;"><i class="fa-solid fa-triangle-exclamation"></i> Could not connect to real-time wall storage records.</p>
+            </div>
+        `;
+    }
+}
+
+function registerFormSubmissionPipeline() {
+    nodes.feedbackForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        
+        const inputName = document.getElementById('userName').value.trim();
+        const inputMessage = document.getElementById('userMessage').value.trim();
+
+        // Structural Input Validation Guards
+        if (!inputName || !inputMessage) {
+            triggerNotificationAlert('error', 'Please fill in both Name and Message areas.');
+            return;
+        }
+
+        updateFormButtonLoadingState(true);
+
+        try {
+            // Send exclusively Name and Message columns to Supabase
+            const { data, error } = await supabaseClient
+                .from('feedbacks')
+                .insert([{ name: inputName, message: inputMessage }])
+                .select('id, name, message, created_at');
+
+            if (error) throw error;
+
+            triggerNotificationAlert('success', 'Thank you! Your feedback has been submitted.');
+            nodes.feedbackForm.reset();
+            
+            // Instantly sync layout locally if response data object array maps
+            if (data && data.length > 0) {
+                const isDuplicate = feedbackDataset.some(record => record.id === data[0].id);
+                if (!isDuplicate) {
+                    feedbackDataset.unshift(data[0]);
+                    renderFeedbackCanvasGrid();
+                    updatePlatformStatisticalMetrics();
+                }
+            } else {
+                loadFeedbackRows();
+            }
+
+        } catch (err) {
+            triggerNotificationAlert('error', `Submission failed: ${err.message}`);
+        } finally {
+            updateFormButtonLoadingState(false);
+        }
+    });
+}
+
+/* REALTIME CONTINUOUS CHANGE INTERCEPTOR DATA STREAM
+ */
+function connectLiveDatabaseStream() {
+    supabaseClient
+        .channel('realtime-wall-feed')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'feedbacks' }, (payload) => {
+            const alreadyLoggedLocally = feedbackDataset.some(item => item.id === payload.new.id);
+            if (!alreadyLoggedLocally) {
+                const standardizedRow = {
+                    id: payload.new.id,
+                    name: payload.new.name,
+                    message: payload.new.message,
+                    created_at: payload.new.created_at
+                };
+                feedbackDataset.unshift(standardizedRow);
+                renderFeedbackCanvasGrid();
+                updatePlatformStatisticalMetrics();
+            }
+        })
+        .subscribe();
+}
+
+/* DOM GRAPHICS RENDERING PATTERNS & DISPLAY TRANSLATION LOOPS
+ */
+function renderFeedbackCanvasGrid() {
+    if (feedbackDataset.length === 0) {
+        nodes.wallGrid.innerHTML = `
+            <div class="loading-state">
+                <i class="fa-regular fa-comments" style="font-size: 2.2rem; color: var(--border);"></i>
+                <p>No feedback yet. Be the first to share your thoughts!</p>
+            </div>
+        `;
+        return;
+    }
+
+    nodes.wallGrid.innerHTML = ''; // Clear layout board spaces
+
+    feedbackDataset.forEach((row, index) => {
+        const structuralCardElement = generateCardMarkupStructure(row);
+        
+        // Add staggered delay for loading animation effect
+        structuralCardElement.style.animationDelay = `${index * 0.05}s`;
+        
+        nodes.wallGrid.appendChild(structuralCardElement);
+    });
+}
+
+function generateCardMarkupStructure(item) {
+    const cardWrapNode = document.createElement('div');
+    cardWrapNode.className = 'feedback-card';
+    
+    // Build user initial strings from name data segments
+    const calculatedInitials = item.name 
+        ? item.name.split(' ').map(part => part[0]).join('').substring(0, 2) 
+        : '??';
+        
+    const parsedCalendarDisplayStr = new Date(item.created_at).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+    });
+
+    cardWrapNode.innerHTML = `
+        <div>
+            <div class="card-top">
+                <div class="user-avatar">${calculatedInitials}</div>
+                <div class="user-name">${sanitizeHTMLOutput(item.name)}</div>
+            </div>
+            <p class="card-msg">${sanitizeHTMLOutput(item.message)}</p>
+        </div>
+        <div class="card-footer">
+            <span class="card-date">${parsedCalendarDisplayStr}</span>
+        </div>
+    `;
+
+    return cardWrapNode;
+}
+
+function updatePlatformStatisticalMetrics() {
+    const calculationVolumeTotal = feedbackDataset.length;
+    nodes.statTotal.textContent = calculationVolumeTotal;
+
+    if (calculationVolumeTotal > 0) {
+        const targetLatestDateObj = new Date(feedbackDataset[0].created_at);
+        nodes.statLatest.textContent = targetLatestDateObj.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+    } else {
+        nodes.statLatest.textContent = "—";
+    }
+}
+
+/* SECURE INPUT CLEANSER & SYSTEM SUB-ROUTINES
+ */
+function updateFormButtonLoadingState(isLoadingNow) {
+    const internalText = nodes.submitBtn.querySelector('.btn-text');
+    const loadingIconNode = nodes.submitBtn.querySelector('.spinner');
+
+    if (isLoadingNow) {
+        nodes.submitBtn.disabled = true;
+        internalText.textContent = "Posting Feedback...";
+        loadingIconNode.classList.remove('hidden');
+    } else {
+        nodes.submitBtn.disabled = false;
+        internalText.textContent = "Submit Feedback";
+        loadingIconNode.classList.add('hidden');
+    }
+}
+
+function triggerNotificationAlert(typeClass, contentText) {
+    nodes.formAlert.className = `alert ${typeClass}`;
+    nodes.formAlert.textContent = contentText;
+    
+    setTimeout(() => {
+        nodes.formAlert.classList.add('hidden');
+    }, 5500);
+}
+
+function sanitizeHTMLOutput(rawUnsafeString) {
+    if (!rawUnsafeString) return '';
+    return rawUnsafeString.replace(/[&<>'"]/g, structuralToken => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+    }[structuralToken] || structuralToken));
+}
+        </script>
+</body>
+</html>
